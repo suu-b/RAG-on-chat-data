@@ -1,0 +1,5 @@
+### ISSUE ###
+The 'Global_Inventory_Snapshot' job in the Production Databricks environment was taking significantly longer to complete (4 hours instead of the usual 20 minutes) during its scan phase. This performance degradation was identified as a 'small files' problem, where the 'inventory_bronze' table contained 450,000 files for only 1.2GB of data.
+
+### RESOLUTION ###
+An 'OPTIMIZE inventory_bronze ZORDER BY (product_id)' command was executed in the Production Databricks environment. This operation successfully consolidated the small files, reducing the file count from 450,000 to 12. After the optimization, the 'Global_Inventory_Snapshot' job was retried and completed in 14 minutes, confirming the resolution.

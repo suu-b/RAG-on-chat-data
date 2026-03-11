@@ -1,0 +1,18 @@
+[2025-03-10 08:05] User 1: Morning team. Let's pick up where we left off. Any update on the Spark Thrift Server latency?
+[2025-03-10 08:12] User 3: I checked the heap dumps from the Thrift Server. It looks like a massive cross-join in a new dashboard was causing a GC death spiral.
+[2025-03-10 08:20] User 9: Ah, that explains it. I've killed that rogue query and restricted the Tableau service account to prevent non-indexed scans.
+[2025-03-10 08:25] User 1: Latency looks back to normal now. Resolution confirmed.
+[2025-03-10 09:15] User 11: Hey, the morning batch for 'Customer_Clickstream' just failed with: "org.apache.hadoop.fs.FileAlreadyExistsException: Transaction conflict on Delta table".
+[2025-03-10 09:22] User 2: We have two separate streams writing to the same Delta path. One is the scheduled batch and the other is a micro-batch from Kafka.
+[2025-03-10 09:30] User 4: Did someone change the 'is_append_only' property on that table?
+[2025-03-10 09:45] User 11: I'm seeing a lot of 'ConcurrentAppendException' in the logs.
+[2025-03-10 10:10] User 7: @Ops-Team I noticed the Spark history server is extremely slow today. Can we check if the storage volume for the event logs is full?
+[2025-03-10 10:30] User 12: Morning! Does anyone know if there's cake in the breakroom today? I heard it's User 5's birthday.
+[2025-03-10 11:05] User 6: @User 11, try setting 'spark.databricks.delta.optimizeWrite.enabled' to true for that clickstream job. It should reduce the number of small files and collision frequency.
+[2025-03-10 11:30] User 11: Applied the config change. Retrying the job now.
+[2025-03-10 12:05] User 11: That fixed it! The job succeeded and handled the merge without conflict. Resolution confirmed.
+[2025-03-10 13:15] User 10: Still getting 'Access Denied' on the S3 bucket for the DS sandbox. Anyone have a chance to look?
+[2025-03-10 14:40] User 8: New issue popping up: The 'User_Profile_Sync' job is failing with an SSL Handshake error when connecting to the legacy Postgres DB.
+[2025-03-10 15:05] User 3: Check the certificate expiry on the Postgres side. We might need to rotate the secret in Key Vault.
+[2025-03-10 16:50] User 7: @Ops-Team again, the Spark history server is now completely unresponsive. I can't debug any of the afternoon failures.
+[2025-03-10 17:10] User 1: Sigh. It's been a long Monday.

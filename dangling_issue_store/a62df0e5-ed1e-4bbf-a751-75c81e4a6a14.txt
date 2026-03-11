@@ -1,0 +1,1 @@
+Users are reporting high latency on the Spark Thrift Server. The BI team's Tableau dashboards are experiencing timeouts, and 'java.net.SocketTimeoutException' errors are frequently observed when attempting to connect via Beeline.

@@ -1,0 +1,1 @@
+The Spark history server is performing extremely slowly and subsequently became completely unresponsive, preventing the debugging of afternoon job failures. A potential cause suggested was a full storage volume for event logs, though this was not confirmed or resolved in the chat.

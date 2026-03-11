@@ -1,0 +1,1 @@
+A new Data Science sandbox is experiencing 'Access Denied' errors when trying to access its designated S3 bucket. There is an inquiry into whether the associated IAM policy has recently changed.

@@ -1,0 +1,4 @@
+1. It mistook a request as an issue:
+[2025-03-09 13:05] User 8: Hi Ops, unrelated to the previous issue, can we get the executor memory bumped to 16GB for the 'Customer_Churn_ML' training job in the Dev environment? It's hitting OOM errors during the join.
+
+Technically it is, but I don't know. Atleast it was worth mentioning.

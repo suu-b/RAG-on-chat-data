@@ -1,0 +1,1 @@
+An SSL Handshake error is occurring with the legacy Postgres DB, causing the profile sync process to be 24 hours behind. The root cause is an update to the RDS certificate authority on Sunday by the DBA team, rendering the client-side truststore unable to validate the new root CA. The team is currently waiting for the DBAs to provide the new '.pem' file.

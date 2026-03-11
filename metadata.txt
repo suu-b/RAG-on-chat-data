@@ -1,0 +1,21 @@
+DAY 1
+
+Dangling Issues:
+1. High latency/Timeouts on the Spark Thrift Server affecting the BI team (Unresolved).
+2. IAM 'Access Denied' error for the S3 Data Science sandbox (Unreplied).
+
+
+
+DAY 2
+
+Dangling Issues:
+1. S3 'Access Denied' for the Data Science sandbox (Carried over from yesterday - Unresolved).
+2. Spark History Server is unresponsive/crashed (New - Unresolved).
+3. 'User_Profile_Sync' SSL Handshake error with Postgres (New - Unreplied).
+
+
+
+DAY 3
+
+Dangling Issues:
+1. 'User_Profile_Sync' SSL Handshake error with Postgres (Unresolved - Waiting for DBA team to provide root CA certificate).

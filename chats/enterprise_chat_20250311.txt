@@ -1,0 +1,17 @@
+[2025-03-11 08:02] User 1: Morning. Let's clear the backlog today.
+[2025-03-11 08:15] User 7: @User 10, regarding that S3 'Access Denied' from two days ago—turns out the IAM policy was missing the 'Project:DataScience' tag required by the resource-based policy. I've updated the Terraform manifest and applied it.
+[2025-03-11 08:32] User 10: Just tested it. I can list and read the buckets now. Thanks for finally tracking that down!
+[2025-03-11 08:45] User 7: Also, for the Spark History Server—the event log volume was indeed at 100% capacity. A cleanup script for logs older than 7 days had stalled. I've manually purged the old events and restarted the daemon.
+[2025-03-11 09:10] User 3: Great, History Server is back up. I can finally see the stage failures from yesterday.
+[2025-03-11 09:45] User 5: Does anyone know if the office Wi-Fi is acting up or is it just my laptop? I feel like I'm working on a 56k modem.
+[2025-03-11 10:15] User 2: New issue: The 'Global_Inventory_Snapshot' job is taking 4 hours to complete. Usually, it takes 20 minutes. No failures, just extreme slowness during the scan phase.
+[2025-03-11 10:40] User 4: I'm looking at the table metrics. The 'inventory_bronze' table has 450,000 files for only 1.2GB of data. It's the classic 'small files' problem.
+[2025-03-11 11:05] User 6: @Ops-Team can we run an 'OPTIMIZE inventory_bronze ZORDER BY (product_id)' in the Production Databricks environment?
+[2025-03-11 11:20] User 7: Running the OPTIMIZE command now.
+[2025-03-11 11:55] User 7: Optimization complete. File count reduced from 450k to 12.
+[2025-03-11 12:10] User 2: Retried the job. It finished in 14 minutes. Resolution confirmed.
+[2025-03-11 13:45] User 13: Has anyone looked into the SSL Handshake error with the legacy Postgres DB yet? Our profile sync is now 24 hours behind.
+[2025-03-11 14:20] User 14: I spoke with the DBA team. It seems they updated the RDS certificate authority on Sunday and our client-side truststore doesn't have the new root CA.
+[2025-03-11 15:30] User 1: Do we have the new certificate?
+[2025-03-11 15:55] User 14: Still waiting for the DBAs to provide the .pem file. They are currently in a "priority one" meeting for a different outage.
+[2025-03-11 16:45] User 8: By the way, the cake in the breakroom was a lie. It was actually a very realistic-looking veggie platter. Devastated.

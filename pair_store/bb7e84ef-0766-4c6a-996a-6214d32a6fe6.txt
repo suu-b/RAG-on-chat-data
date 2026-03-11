@@ -1,0 +1,5 @@
+### ISSUE ###
+An S3 'Access Denied' error was encountered due to a missing 'Project:DataScience' tag in the IAM policy, which was a requirement by a resource-based policy for accessing S3 resources.
+
+### RESOLUTION ###
+The Terraform manifest was updated to include the required 'Project:DataScience' tag in the IAM policy. The updated manifest was applied, resolving the 'Access Denied' issue and allowing successful listing and reading of S3 buckets.

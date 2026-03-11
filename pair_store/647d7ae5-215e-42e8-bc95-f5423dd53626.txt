@@ -1,0 +1,5 @@
+### ISSUE ###
+The 'User_Profile_Sync' job is failing with an SSL Handshake error when attempting to establish a connection with the legacy Postgres database.
+
+### RESOLUTION ###
+It was suggested to investigate the certificate expiry on the Postgres database side. If the certificate is expired, rotating the corresponding secret in Key Vault was proposed as a necessary action.

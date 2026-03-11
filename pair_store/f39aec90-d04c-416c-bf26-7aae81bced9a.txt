@@ -1,0 +1,5 @@
+### ISSUE ###
+The Spark History Server was experiencing issues due to its event log volume reaching 100% capacity. This was caused by a stalled cleanup script that failed to purge logs older than 7 days, preventing new event logs from being written and impacting the server's functionality.
+
+### RESOLUTION ###
+Old event logs were manually purged from the Spark History Server's event log volume, and the Spark History Server daemon was restarted, bringing the server back online and enabling users to view historical stage failures.

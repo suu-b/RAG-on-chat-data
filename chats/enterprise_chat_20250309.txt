@@ -1,0 +1,25 @@
+[2025-03-09 08:15] User 1: Morning everyone! Hope the weekend was good.
+[2025-03-09 08:22] User 2: Morning. Heads up, the 'Medallion_Gold_Aggregator' batch job failed during the 04:00 UTC run.
+[2025-03-09 08:35] User 3: Looking at the Spark UI now. It's throwing an AnalysisException: "Cannot resolve column 'discount_rate' in 'silver_sales_fact'".
+[2025-03-09 08:42] User 4: That's strange. Was there a schema change in the Silver layer upstream?
+[2025-03-09 08:45] User 1: Checked the git history. User 5 merged a PR last night that renamed 'discount_code' to 'discount_rate' in the ingest pipeline to match the new ERP source.
+[2025-03-09 08:50] User 2: The Gold job is still looking for the old column name because the transformation logic is hardcoded in the SQL view.
+[2025-03-09 09:05] User 3: Should we revert the Silver layer change or update the Gold transformation script?
+[2025-03-09 09:12] User 4: We can't revert; the raw data landing today already follows the new schema. We need to update the Gold config.
+[2025-03-09 09:20] User 6: @Ops-Team can someone please run a 'DESCRIBE DETAIL' on the silver_sales_fact table in Production and share the output? I want to see the schema versioning.
+[2025-03-09 09:25] User 7: On it. Checking the metastore now.
+[2025-03-09 09:32] User 7: Here is the output for silver_sales_fact. It shows version 14 introduced the change at 23:50 UTC yesterday.
+[2025-03-09 09:45] User 2: Okay, I've prepared a hotfix for the Gold SQL. I'll point it to the new column name.
+[2025-03-09 10:05] User 3: Deployment successful in Staging. Validation tests passed.
+[2025-03-09 10:15] User 6: @Ops-Team please trigger the Jenkins pipeline 'PROD-Gold-Medallion-Deploy' with the 'hotfix/rename-discount' branch.
+[2025-03-09 10:22] User 7: Starting the PROD deployment now. Will ping once the pods are recycled.
+[2025-03-09 10:45] User 7: Deployment complete. Manual trigger of the batch job started.
+[2025-03-09 11:10] User 2: Job finished successfully. Gold table is now consistent with the Silver layer.
+[2025-03-09 11:12] User 1: Great work everyone. Thanks for the quick turnaround!
+[2025-03-09 13:05] User 8: Hi Ops, unrelated to the previous issue, can we get the executor memory bumped to 16GB for the 'Customer_Churn_ML' training job in the Dev environment? It's hitting OOM errors during the join.
+[2025-03-09 13:20] User 7: I can do that. Is that for the whole cluster or just that specific job run?
+[2025-03-09 13:25] User 8: Just the specific job run for now, please.
+[2025-03-09 15:40] User 9: Sigh. Is anyone else seeing high latency on the Spark Thrift Server? The BI team is complaining that their Tableau dashboards are timing out.
+[2025-03-09 15:55] User 3: I'm seeing it too. Getting a lot of 'java.net.SocketTimeoutException' when trying to connect via Beeline.
+[2025-03-09 16:15] User 10: Getting 'Access Denied' on the S3 bucket for the new Data Science sandbox. Did the IAM policy change?
+

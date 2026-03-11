@@ -1,0 +1,5 @@
+### ISSUE ###
+The morning batch job 'Customer_Clickstream' failed with the error message "org.apache.hadoop.fs.FileAlreadyExistsException: Transaction conflict on Delta table" and exhibited 'ConcurrentAppendException' in logs. This conflict arose because two separate data streams, a scheduled batch and a micro-batch from Kafka, were concurrently writing to the same Delta table path.
+
+### RESOLUTION ###
+The configuration property 'spark.databricks.delta.optimizeWrite.enabled' was set to 'true' for the 'Customer_Clickstream' job. This change helped reduce the number of small files and collision frequency, resolving the transaction conflict and allowing the job to succeed and handle merges.

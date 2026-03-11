@@ -1,0 +1,5 @@
+### ISSUE ###
+Spark Thrift Server is experiencing high latency. Analysis of heap dumps revealed a massive cross-join initiated by a new dashboard, leading to a Garbage Collection (GC) death spiral within the server.
+
+### RESOLUTION ###
+The identified rogue query causing the cross-join was killed. To prevent recurrence, the Tableau service account was restricted to disallow non-indexed scans. Latency returned to normal after these actions.

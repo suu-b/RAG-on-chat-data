@@ -1,0 +1,5 @@
+### ISSUE ###
+The 'Customer_Churn_ML' training job in the Dev environment is encountering Out Of Memory (OOM) errors, specifically during a join operation.
+
+### RESOLUTION ###
+A request was made to increase the executor memory for the specific 'Customer_Churn_ML' job run to 16GB. This configuration change was approved and scheduled for implementation by the Ops-Team.
